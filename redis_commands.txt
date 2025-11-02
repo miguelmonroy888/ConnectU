@@ -1,0 +1,10 @@
+# === Últimos 5 cursos visitados por estudiante ===
+LPUSH user:123:last_courses "Bases de Datos II"
+LPUSH user:123:last_courses "POO"
+LTRIM user:123:last_courses 0 4
+LRANGE user:123:last_courses 0 4
+
+# === Grupos más populares ===
+ZINCRBY popular:groups 1 "Grupo BD"
+ZINCRBY popular:groups 1 "Grupo POO"
+ZREVRANGE popular:groups 0 2 WITHSCORES
